@@ -42,15 +42,15 @@ A major change in v3.0 is a custom carrier board PCB that is designed to greatly
 
 #### 2.1.2 Bill of Materials (BOM)
 
-**Table 1.** Bill of materials and associated costs for components used in the Cryologger ITB v3.1. Prices are listed in USD and are current as of December 2023. Taxes and shipping not included. <sup>1</sup>Denotes optional component. Please note BOM is a work in progress.
+**Table 1.** Bill of materials and associated costs for components used in the Cryologger ITB v3.1. Prices are listed in USD and are current as of December 2026. Taxes and shipping not included. <sup>1</sup>Denotes optional component. Please note BOM is a work in progress.
 | Component | Product | Quantity | Cost (USD) |
 | --- | --- | :---: | :---: |
 | PCB | [Custom Cryologger Printed Circuit Board](https://jlcpcb.com) | 1 | $5.00 | 
-| Satellite transceiver | [Rock7 RockBLOCK 9603](https://www.groundcontrol.com/us/product/rockblock-9603-compact-plug-and-play-satellite-transmitter/) | 1 | $267.50 |
-| Satellite antenna<sup>1</sup> | [Maxtena M1621HCT-P-SMA](https://maxtena.com/products/f-passive/m1621hct-p-sma-iridium-passive-antenna/) | 1 | $54.00 |
+| Satellite transceiver | [Rock7 RockBLOCK 9603](https://www.groundcontrol.com/us/product/rockblock-9603-compact-plug-and-play-satellite-transmitter/) | 1 | $302.00 |
+| Satellite antenna<sup>1</sup> | [Maxtena M1621HCT-P-SMA](https://maxtena.com/Products/SATCOM-Solutions/Iridium-Solutions/Iridium-Antennas/External-Iridium-Antennas/M1621HCT-P-SMA) | 1 | $86.85 |
 | Microcontroller | [Adafruit Feather M0 Basic Proto](https://www.adafruit.com/product/2772) | 1 | $19.95 |
 | GNSS Receiver | [Adafruit Ultimate GPS FeatherWing](https://www.adafruit.com/product/3133) | 1 | $24.95 |
-| IMU | [Adafruit LSM303AGR Accelerometer Magnetometer](https://www.adafruit.com/product/4413) | 1 | $12.50 |
+| IMU | [Adafruit LSM6DSOX + LIS3MDL - Precision 9 DoF IMU](https://www.adafruit.com/product/4517) | 1 | $19.95 |
 | Sensor | [Adafruit BME280 Temperature Humidity Pressure Sensor](https://www.adafruit.com/product/2652) | 1 | $14.95 |
 | Voltage regulator | [Pololu D36V6F3 3.3V 600mA Step-Down Voltage Regulator](https://www.pololu.com/product/3791) | 1 | $6.95 |
 | Voltage regulator | [Pololu D36V6F5 5V 600mA Step-Down Voltage Regulator](https://www.pololu.com/product/3792) | 1 | $6.95 |
@@ -62,8 +62,8 @@ A major change in v3.0 is a custom carrier board PCB that is designed to greatly
 | Connector |	[Molex PicoBlade PCB Header](https://mou.sr/3qLrmgc) | 1| $0.55 |
 | Connector |	[Molex PicoBlade Crimp Housing](https://mou.sr/3lXOY2x])| 2| $0.36 |
 | Cable Assembly |	Molex PicoBlade Pre-crimped Jumper Wires | 5 | |
-| Enclosure | [Nanuk 904](https://nanukcases.ca/products/nanuk-904) | 1 | $47.95 |
-| Battery | [Tadiran TLP93121](https://www.tadiranbat.com/assets/tlp-93121-b-al1.pdf) | 1 | $145.50 |
+| Enclosure | [Nanuk 904](https://nanukcases.ca/products/nanuk-904) | 1 | $54.95 |
+| Battery | [Tadiran TLP93121](https://www.tadiranbat.com/assets/tlp-93121-b-al1.pdf) | 1 | $169.95 |
 | **Total** | | | |
 
 <p align="center"><img src="https://github.com/adamgarbo/cryologger-ice-tracking-beacon/blob/main/Images/cryologger-itb-2.jpeg" width="480" ></p>
