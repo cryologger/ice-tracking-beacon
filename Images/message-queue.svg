@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 310" width="1060" height="310" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="middle">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="1060" height="310" fill="#fff"/>
+  <g fill="#fff" stroke="#000" stroke-width="2.5">
+    <!-- New sample -->
+    <rect x="20" y="130" width="140" height="70"/>
+    <!-- Message queue -->
+    <rect x="215" y="120" width="190" height="90"/>
+    <!-- Transmit -->
+    <rect x="510" y="130" width="160" height="70"/>
+    <!-- Decision -->
+    <path d="M790,105 L850,165 L790,225 L730,165 z"/>
+    <!-- Removed -->
+    <rect x="910" y="130" width="130" height="70"/>
+    <!-- Overwritten -->
+    <rect x="215" y="10" width="190" height="56" stroke-dasharray="7 5"/>
+  </g>
+  <!-- Queue slots -->
+  <g fill="#fff" stroke="#000" stroke-width="1.5">
+    <rect x="235" y="180" width="15" height="15" fill="#000"/>
+    <rect x="254" y="180" width="15" height="15" fill="#000"/>
+    <rect x="273" y="180" width="15" height="15" fill="#000"/>
+    <rect x="292" y="180" width="15" height="15" fill="#000"/>
+    <rect x="311" y="180" width="15" height="15"/>
+    <rect x="330" y="180" width="15" height="15"/>
+    <rect x="349" y="180" width="15" height="15"/>
+    <rect x="368" y="180" width="15" height="15"/>
+  </g>
+  <g fill="none" stroke="#000" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M160,165 H213"/>
+    <path d="M405,165 H508"/>
+    <path d="M670,165 H728"/>
+    <path d="M850,165 H908"/>
+    <!-- Failure loop back to queue -->
+    <path d="M790,225 V290 H310 V212"/>
+    <!-- Overflow -->
+    <path d="M310,120 V68" stroke-dasharray="7 5"/>
+  </g>
+  <g fill="#000">
+    <text x="90" y="160">New</text>
+    <text x="90" y="184">sample</text>
+    <text x="310" y="152">Message queue</text>
+    <text x="590" y="160">Transmit</text>
+    <text x="590" y="184">newest samples</text>
+    <text x="790" y="172">Sent?</text>
+    <text x="975" y="160">Removed</text>
+    <text x="975" y="184">from queue</text>
+    <text x="310" y="45">Oldest overwritten</text>
+    <text x="456" y="155">Interval</text>
+    <text x="879" y="155">Yes</text>
+    <text x="550" y="280">No: kept for next attempt</text>
+    <text x="320" y="100" text-anchor="start">Queue full</text>
+  </g>
+</svg>

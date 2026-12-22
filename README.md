@@ -1,148 +1,127 @@
-# Cryologger - Iceberg Tracking Beacon (ITB)
-![License](https://img.shields.io/github/license/adamgarbo/Cryologger_Iceberg_Tracking_Beacon)
-![Release](https://img.shields.io/github/v/release/adamgarbo/Cryologger_Iceberg_Tracking_Beacon)
-![Issues](https://img.shields.io/github/issues/adamgarbo/Cryologger_Iceberg_Tracking_Beacon)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17100582.svg)](https://doi.org/10.5281/zenodo.17100582)
+[![Firmware: GPL-3.0](https://img.shields.io/badge/firmware-GPL--3.0-blue.svg)](LICENSE)
+[![Hardware: CC BY-SA 4.0](https://img.shields.io/badge/hardware-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+![Release](https://img.shields.io/github/v/release/cryologger/ice-tracking-beacon)
+![Issues](https://img.shields.io/github/issues/cryologger/ice-tracking-beacon)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.10522231.svg)](https://doi.org/10.5281/zenodo.10522231)
 
-### Note: This project is under active development. 
+# Cryologger - Ice Tracking Beacon (ITB)
 
-![2021_300434065734810](https://user-images.githubusercontent.com/22924092/158026368-e336462b-1e3f-46a9-8846-9ab7fdb8b459.JPG)
+The Cryologger Ice Tracking Beacon (ITB) is a low-cost, open-source Iridium satellite beacon for tracking the drift of sea ice, icebergs, and ice islands, and the flow of floating glacier ice. This repository contains the hardware designs, firmware, and documentation for version 3 of the system, which has been deployed across the Canadian Arctic and Greenland since 2021.
 
-## 1.0 Introduction
-Icebergs and ice islands represent significant hazards to marine navigation and offshore infrastructure at a time when demand for access to Canada’s Arctic waters is increasing. There is a growing demand for in situ iceberg tracking data to monitor their drift trajectory and improve predictions of ice hazard occurrence and behaviour, yet the high cost of commercial tracking devices often prevents monitoring at optimal spatial and temporal resolutions.
+<p align="center"><img src="Images/itb-banner.webp" width="100%" alt="Aerial view of an ice island surrounded by sea ice, with the sun low on the horizon"></p>
 
-The Cryologger Ice Tracking Beacon (ITB), built using inexpensive, open-source hardware and software, provides a reliable and cost-effective platform for monitoring the drift of icebergs and ice islands in the Canadian Arctic.
+<p align="center"><a href="#motivation">Motivation</a> | <a href="#specifications">Specifications</a> | <a href="#how-does-it-work">How does it work?</a> | <a href="#deployments">Deployments</a> | <a href="#documentation">Documentation</a> | <a href="#citation">Citation</a> | <a href="#license">License</a></p>
 
-## 2.0 Methods
+## Motivation
 
-### 2.1 Design
+Sea ice is in constant motion, and icebergs and ice islands calved from the glaciers of Greenland and the Canadian Arctic can drift for years. Their paths matter for marine navigation, offshore operations, and our understanding of how ice leaves the polar regions. Beacons placed directly on the ice provide the most reliable record of that drift, but the cost of commercial tracking beacons limits how many can be deployed, and therefore how much of the ice can be followed.
 
-The Cryologger ITB is based on the open-source Arduino platform (www.arduino.cc) and built using low-cost, do-it-yourself electronics that can be easily modified to meet the needs of the end-user. Code was written using the Arduino Integrated Development Environment (IDE) and benefits from the availability of community-generated libraries.
+The Cryologger ITB is a [Cryologger](https://github.com/cryologger) design configuration built to make in situ ice tracking affordable. The system is based on the Arduino electronics platform, records its position and the conditions inside its enclosure every hour, and sends them home over the Iridium satellite network.
 
-Planned for extended deployments in harsh Arctic conditions, the Cryologger ITB provides long-term measurements of GNSS position, temperature, pressure, pitch, roll, tilt-compensated heading and battery voltage. Data are transmitted over the Iridium satellite network at specified intervals and can be remotely updated based on the desired sampling frequency. Collected data are made available in near-real time at https://cryologger.org.
+- Multi-year operation on a single battery, with no solar panel
+- Proven through polar night and temperatures below −45 °C
+- Near-real-time data, with intervals that can be changed remotely
+- Off-the-shelf components on a custom carrier PCB that is simple to assemble
+- Open-source hardware, firmware, and documentation
 
-#### 2.1.1 Design Iterations
+## Specifications
 
-More information about the design of versions 1.0 and 2.0 of the Cryologger ITB can be found in the following publication:
+| Specification        | Details |
+|:---------------------|:--------|
+| Microcontroller      | Adafruit Feather M0 (SAMD21) |
+| GNSS receiver        | Adafruit Ultimate GPS FeatherWing |
+| Satellite telemetry  | Rock7 RockBLOCK 9603 Iridium Short Burst Data (SBD) transceiver |
+| Sensors              | BME280 temperature, humidity, and pressure; LSM6DSOX + LIS3MDL pitch, roll, and relative heading; battery voltage |
+| Sampling             | Hourly, transmitted every three hours (default) |
+| Power system         | 7.2 V 38 Ah lithium thionyl chloride (Li-SoCl2) battery |
+| Enclosure            | Nanuk 904 case |
 
-[Garbo, A., & Mueller, D. (2024). Cryologger Ice Tracking Beacon: A Low-Cost, Open-Source Platform for Tracking Icebergs and Ice Islands. _Sensors_, _24_(4), Article 4. https://doi.org/10.3390/s24041044](https://www.mdpi.com/1424-8220/24/4/1044)
+## How does it work?
 
-Version 3.0 of the Cryologger ITB builds on the successes of previous versions and features a number of improvements to the design, including:
-* 3.3 V power is now provided directly from a Pololu 3.3 V step-down voltage regulator, bypassing the Feather M0's onboard AP2112 LDO regulator (-55 μA).
-* A dedicated 5 V step-down voltage regulator was added to power the RockBLOCK Iridium transceiver.
-* The DS3231 real-time clock (RTC) was removed in favour of the SAMD21's internal RTC for all timekeeping and alarm functionality with periodic time synchronizations with the GPS.
-* The LSM303 accelerometer/magnetometer was replaced with the LSM6DS33 + LIS3MDL IMU due to the sensor reaching its end-of-life (EOL).
-* The temperature/pressure and IMU sensors are now powered directly through SAMD21 GPIO pins, allowing for power to be completely removed during sleep.
-* A 10MΩ + 1 MΩ resistor divider is now used to measure the battery voltage (+2.4 μA).
+<p align="center"><img src="Images/itb-enclosure.webp" width="400" alt="Cryologger ITB electronics in a 3D-printed case inside an open orange Nanuk enclosure"></p>
+<p align="center"><b>Figure 1.</b> A Cryologger ITB, with the carrier PCB and electronics in a 3D-printed case inside the Nanuk enclosure.</p>
 
-A major change in v3.0 is a custom carrier board PCB that is designed to greatly simplify the assembly process. The PCB was designed in KiCad and fabricated by JLCPCB. 
+### Data collection
 
-<p align="center"><img src="https://user-images.githubusercontent.com/22924092/222990941-2d50d191-8055-475c-9464-4d9a1b2d12a2.png" width="720"></p>  
-<p align="center"><b>Figure 1:</b> 3D rendering of Cryologger iceberg drift tracking beacon carrier board designed in KiCad.</p>
+1. The Cryologger ITB spends most of its time in deep sleep, with power to its GNSS receiver, sensors, and satellite transceiver switched off.
+2. At each sampling interval, it wakes, acquires a GNSS position, synchronises its real-time clock, and measures its tilt, heading, internal temperature, humidity, pressure, and battery voltage.
+3. Each sample is added to a queue in memory before the system returns to sleep.
 
-#### 2.1.2 Bill of Materials (BOM)
+### Data transmission
 
-**Table 1.** Bill of materials and associated costs for components used in the Cryologger ITB v3.1. Prices are listed in USD and are current as of December 2026. Taxes and shipping not included. <sup>1</sup>Denotes optional component. Please note BOM is a work in progress.
-| Component | Product | Quantity | Cost (USD) |
-| --- | --- | :---: | :---: |
-| PCB | [Custom Cryologger Printed Circuit Board](https://jlcpcb.com) | 1 | $5.00 | 
-| Satellite transceiver | [Rock7 RockBLOCK 9603](https://www.groundcontrol.com/us/product/rockblock-9603-compact-plug-and-play-satellite-transmitter/) | 1 | $302.00 |
-| Satellite antenna<sup>1</sup> | [Maxtena M1621HCT-P-SMA](https://maxtena.com/Products/SATCOM-Solutions/Iridium-Solutions/Iridium-Antennas/External-Iridium-Antennas/M1621HCT-P-SMA) | 1 | $86.85 |
-| Microcontroller | [Adafruit Feather M0 Basic Proto](https://www.adafruit.com/product/2772) | 1 | $19.95 |
-| GNSS Receiver | [Adafruit Ultimate GPS FeatherWing](https://www.adafruit.com/product/3133) | 1 | $24.95 |
-| IMU | [Adafruit LSM6DSOX + LIS3MDL - Precision 9 DoF IMU](https://www.adafruit.com/product/4517) | 1 | $19.95 |
-| Sensor | [Adafruit BME280 Temperature Humidity Pressure Sensor](https://www.adafruit.com/product/2652) | 1 | $14.95 |
-| Voltage regulator | [Pololu D36V6F3 3.3V 600mA Step-Down Voltage Regulator](https://www.pololu.com/product/3791) | 1 | $6.95 |
-| Voltage regulator | [Pololu D36V6F5 5V 600mA Step-Down Voltage Regulator](https://www.pololu.com/product/3792) | 1 | $6.95 |
-| Resistor | [10 M 1% 0.6 W resistor](https://www.mouser.ca/ProductDetail/594-MBB02070C1005FCT) | 1 | $0.29 |
-| Resistor | [1 M 1% 0.6 W resistor](https://www.mouser.ca/ProductDetail/594-B0207C1M000F5T) | 1 | $0.20 |
-| Capacitor | [0.1 uF Capacitor](https://mou.sr/481ILov) | 1 | $0.23 |
-| Power connector |	[Phoenix Contact MSTB 2,5/ 2-ST-5,08 - 1757019](https://mou.sr/47HAA0B) | 1 | $0.60 |
-| Power connector	| [Phoenix Contact MSTBA 2,5/ 2-G-5,08 - 1757242](https://mou.sr/3R27Ick) | 1 | $1.81 |
-| Connector |	[Molex PicoBlade PCB Header](https://mou.sr/3qLrmgc) | 1| $0.55 |
-| Connector |	[Molex PicoBlade Crimp Housing](https://mou.sr/3lXOY2x])| 2| $0.36 |
-| Cable Assembly |	Molex PicoBlade Pre-crimped Jumper Wires | 5 | |
-| Enclosure | [Nanuk 904](https://nanukcases.ca/products/nanuk-904) | 1 | $54.95 |
-| Battery | [Tadiran TLP93121](https://www.tadiranbat.com/assets/tlp-93121-b-al1.pdf) | 1 | $169.95 |
-| **Total** | | | |
+1. At each transmission interval, the queued samples are sent over the Iridium satellite network as a Short Burst Data (SBD) message. Samples that cannot be sent stay in the queue and are retried at the next interval (see [OPERATION.md](Documentation/OPERATION.md)).
+2. Positions and sensor data are published on the [Cryologger data portal](https://www.cryologger.org/data/itb) in near real time.
+3. The sampling and transmission intervals of each beacon can be changed remotely by sending it a message, without returning to the ice.
 
-<p align="center"><img src="https://github.com/adamgarbo/cryologger-ice-tracking-beacon/blob/main/Images/cryologger-itb-2.jpeg" width="480" ></p>
-<p align="center"><b>Figure 2:</b> Assembled Cryologger ice drift tracking beacon housed in Nanuk case and 3D-printed case lid removed.</p>
+## Deployments
 
-### 2.2 Operation
+<p align="center"><img src="Images/itb-deployed.webp" width="600" alt="A Cryologger ITB in an orange case on a wooden cross-shaped frame on a snow-covered ice island at sunrise"></p>
+<p align="center"><b>Figure 2.</b> A Cryologger ITB deployed on an ice island from the Milne Ice Shelf, 29 September 2025.</p>
 
-The programming logic of the Cryologger ITB optimizes sleep and wake cycles to minimize overall power consumption. When initially powered on, the system attempts to acquire a signal from the GNSS receiver and synchronizes the RTC with the current date and time. It then sets an alarm for the initial sampling interval and enters a low-power, deep-sleep mode. When the alarm triggers, the system wakes, records the time, and acquires a GNSS position. Next, measurements of all onboard sensors are collected (Table 2). These data are stored into memory and when the software determines the appropriate transmission interval has been met, it attempts to transmit the data using the RockBLOCK satellite transceiver. The software then disables power to all components, sets the next alarm, and returns to sleep.
+Cryologger ITBs have been flown onto sea ice, icebergs, ice islands, and floating glacier ice by helicopter, most often from the Canadian Coast Guard research icebreaker CCGS <em>Amundsen</em>. Since 2021, their tracks have followed ice from the Arctic Ocean and Nares Strait south through Baffin Bay to Davis Strait, and can be explored on the [Cryologger data portal](https://www.cryologger.org/data/itb).
 
-#### 2.2.1 Measurements
+The beacons have proven to be durable. The longest record so far spans 1,098 days on a single battery, through three Arctic winters, and one beacon drifted 3,451 km from Smith Sound to southeastern Baffin Island.
 
-**Table 2.** Measurements recorded and transmitted by the Cryologger ITB v3.0, including variable sizes.
-|     Variable             |     Unit    |     Description                                   |     Size (bytes)    |
-|--------------------------|-------------|---------------------------------------------------|---------------------|
-|     unixtime             |     s       |     Unix time (seconds since 1970-01-01)          |     4               |
-|     temperature_int      |     °C      |     Internal temperature                          |     2               |
-|     humidity_int         |     %       |     Internal humidity                             |     2               |   
-|     pressure_int         |     hPa     |     Internal pressure                             |     2               |   
-|     pitch                |     °       |     Pitch angle                                   |     2               |   
-|     roll                 |     °       |     Roll angle                                    |     2               |   
-|     heading              |     °       |     Tilt-compensated magnetic heading (0-360°)    |     2               |   
-|     latitude             |     °       |     GNSS latitude                                 |     4               |   
-|     longitude            |     °       |     GNSS longitude                                |     4               |   
-|     satellites           |             |     Number of GNSS satellites in view             |     2               |   
-|     hdop                 |             |     GNSS horizontal dilution of precision         |     2               |   
-|     voltage              |     V       |     Battery voltage                               |     2               |   
-|     transmit_duration    |     s       |     Transmission time of SBD message              |     2               |   
-|     transmit_status      |             |     Iridium return code                           |     1               |   
-|     message_counter      |             |     Number of transmitted messages                |     2               |   
+### Petermann Glacier, Greenland
 
-#### 2.2.2 Data Transmission and Processing
+In August 2026, Petermann Glacier in northwest Greenland calved a 76.4 km² ice island, its largest loss of floating ice since 2012. Six Cryologger ITBs, designed and prepared by Adam Garbo, were deployed by helicopter from the CCGS <em>Amundsen</em> by Daniel Farinotti and Raphael Moser of ETH Zurich: four on the remaining floating tongue and two on the ice island (Figure 3).
 
-The Cryologger ITB records its position and sensor measurements nominally on an hourly basis and transmits at an interval of 3 hours. Data are transmitted via the Iridium satellite network as a Short Burst Data (SBD) message. The ITB attempts to transmit each message for up to 180 seconds, and if unsuccessful, the message is stored in a temporary buffer and reattempted at the next transmission interval. Both the sampling and transmission frequency of individual Cryologgers can be remotely modified by the end-user. Successfully transmitted SBD messages are received by an Iridium ground station and sent to Ground Control's server. These data are then forwarded to Amazon Web Services (AWS), where they are decoded using a Python script, stored in a database, and visualized on the Cryologger website: https://cryologger.org.
+<p align="center"><img src="Images/petermann-deployments.webp" width="700" alt="Sentinel-2 images showing two Cryologger ITBs on the Petermann ice island and four on the floating tongue of Petermann Glacier"></p>
+<p align="center"><b>Figure 3.</b> Cryologger ITBs deployed on the Petermann ice island (left) and the floating tongue of Petermann Glacier (right). Basemap: Copernicus Sentinel-2 imagery, 1 September 2026 (ESA).</p>
 
-## 3.0 Deployments
+On 11 September, the two beacons on the ice island began to move apart as it broke up beneath them (Figure 4). Both kept transmitting from separate fragments. The full story is on the [Cryologger blog](https://www.cryologger.org/blog/2026-09-uottawa-petermann).
 
-A total of 37 Cryologger ITBs have been deployed between 2018 and 2023 (Figure 3), primarily during the annual Amundsen Expedition. Deployments are performed by helicopter from the CCGS Amundsen on icebergs and ice islands along the coasts of Ellesmere Island, Baffin Island and Greenland (Figure 3). At the time of deployment, a compass heading of the tracking beacon was recorded. Where possible, a 360° aerial photo survey of the iceberg was performed for use with Structure-from-Motion photogrammetry to create 3D models of the iceberg.
-
-<p align="center"><img width="480" src="https://github.com/cryologger/ice-tracking-beacon/blob/main/Images/cryologger-itb-deployments.png"></p>
-<p align="left"><b>Figure 3:</b> Map of Cryologger ice drift tracking beacons deployed between 2018 and 2023.</p>
-
-The overall suitability of potential targets was determined by assessing the iceberg’s size, shape, and location. Where possible, icebergs selected to be instrumented with a tracking beacon were large enough to survive drifting south to the Grand Banks of Newfoundland and far enough away from the coast to increase the chances of being carried southward by the currents and avoid becoming grounded in shallow coastal areas. 
-
-<p align="center"><img src="https://github.com/cryologger/ice-tracking-beacon/blob/main/Images/2021_300434065869240.JPG" width="360" >
-<img width="360" src="https://github.com/cryologger/ice-tracking-beacon/blob/main/Images/2021_300434063497310.JPG"></p>
-<p align="center"><img width="360" src="https://github.com/cryologger/ice-tracking-beacon/blob/main/Images/2021_300434063291950.JPG">
-<img width="360" src="https://github.com/cryologger/ice-tracking-beacon/blob/main/Images/2021_300434065864290.JPG"></p>
-<p align="center"><b>Figure 4:</b> Examples of icebergs instrumented with Cryologger iceberg tracking beacons during the 2021 Amundsen Expedition.</p>
-
-## 4.0 Results
-
-The operation of the Cryologger ITBs greatly exceeded expectations, with the operational lifespans of deployments made in 2018 ranging from 310 to 1530 days, and those in 2019 ranging from 333 to 615 days. The most frequent causes of loss of communication with the ITBs was due to the eventual deterioration (calving or rolling) or catastrophic break-up of the iceberg and subsequent destruction of the beacon. In many cases, it was possible to use remote sensing imagery to observe major break-up events of icebergs that immediately resulted in transmissions from the beacon ceasing.
-
-### 4.1 Iceberg Drift
-A snapshot of iceberg drift tracks recorded from all Cryologger ITB deployments as of December 2023 is shown in Figure 4. This data can also be viewed in real-time at: https://cryologger.org/tracking
-
-<p align="center"><img width="480" src="https://github.com/cryologger/ice-tracking-beacon/assets/22924092/225039bd-b640-42a6-af0c-1c30aa13ba80"></p>
-<p align="center"><b>Figure 5:</b> Map of Cryologger iceberg drift track tracks from beacons deployed between 2018 and 2023.</p>
-
-## 5.0 Conclusion
-
-The overall success of the Cryologger ITB has demonstrated that it can provide a robust platform for the collection of in-situ iceberg tracking data. With a total cost of approximately $700 USD in materials each, this represents a cost-effective alternative to existing proprietary commercial systems. 
-
-The development and deployment of these novel iceberg tracking beacons were intended to enhance and supplement existing iceberg observation networks within the Canadian Arctic and data collected from the Cryologgers has already contributed to a database of iceberg tracking beacon tracks compiled by the Canadian Ice Service (CIS). Most importantly, this research demonstrates to the scientific community that inexpensive, open-source hardware and software can provide a viable solution for the monitoring of icebergs and ice island drift patterns within the Canadian Arctic and beyond!
-
-Development of the next iteration of the Cryologger ITB is currently underway, which is focused on improving overall reliability, exploring the use of environmentally friendly materials, and improvements that will allow it to transform into an ocean drifter buoy once the breakup of the icebergs occurs. 
+<p align="center"><img src="Images/petermann-breakup.webp" width="700" alt="Sentinel-2 images of the Petermann ice island before and after it broke into dozens of fragments"></p>
+<p align="center"><b>Figure 4.</b> The Petermann ice island on 10 September 2026 (left) and on 13 September 2026 after breaking into dozens of fragments (right). Basemap: Copernicus Sentinel-2 imagery.</p>
 
 ## Repository Contents
 
-* **/Documentation** - Assembly, deployment and troubleshooting guides, as well as information on components used and associated costs.
+* **/Documentation** - Guides for assembling, programming, operating, and deploying the Cryologger ITB, including the bill of materials.
+* **/Hardware** - KiCad PCB design files, Gerber files, and 3D-printable parts.
+* **/Software** - Arduino firmware, testing code, and tilt-compensation calibration sketches.
 
-* **/Hardware** - KiCad PCB schematic and design files.
+## Documentation
 
-* **/Software** -  Arduino code and Python data analysis scripts.
+* **[ASSEMBLY.md](Documentation/ASSEMBLY.md)** - Bill of materials and assembly of the Cryologger PCB, electronics, and battery.
+* **[INSTALLATION.md](Documentation/INSTALLATION.md)** - Installing the Arduino IDE, board definitions, and libraries, and uploading the firmware.
+* **[OPERATION.md](Documentation/OPERATION.md)** - Sampling and transmission intervals, the message queue, remote configuration, and LED indicators.
+* **[DEPLOYMENT.md](Documentation/DEPLOYMENT.md)** - Testing and field deployment.
 
-## License Information
-Cryologger code, firmware, and software is licensed under the GNU General Public License v3.0 (https://www.gnu.org/licenses/gpl-3.0.en.html). 
+## Citation
 
-<p xmlns:cc="http://creativecommons.org/ns#" >Cryologger hardware is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0 <img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1" alt=""><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1" alt=""></a></p>
+If you use the Cryologger ITB in your research, please cite the Zenodo archive:
+
+- Garbo A (2026) Cryologger Ice Tracking Beacon (v4.1.0). Zenodo. https://doi.org/10.5281/zenodo.10522231
+
+```bibtex
+@software{garbo_2026_cryologger_itb,
+  title     = {Cryologger Ice Tracking Beacon},
+  author    = {Garbo, Adam},
+  publisher = {Zenodo},
+  year      = {2026},
+  version   = {v4.1.0},
+  doi       = {10.5281/zenodo.10522231},
+  url       = {https://doi.org/10.5281/zenodo.10522231}
+}
+```
+
+The previous versions of the Cryologger ITB (v1.0 and v2.0) were described in:
+
+- Garbo A and Mueller D (2024) Cryologger Ice Tracking Beacon: a low-cost, open-source platform for tracking icebergs and ice islands. *Sensors* **24**(4), 1044. https://doi.org/10.3390/s24041044
+
+## Support
+
+Questions, bug reports, and suggestions are welcome via [GitHub Issues](https://github.com/cryologger/ice-tracking-beacon/issues). Contributions to the firmware, hardware, and documentation are also welcome.
+
+## License
+
+Cryologger firmware is licensed under the [GNU General Public License v3.0](LICENSE), and hardware and documentation under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Copyright © Adam Garbo
+
+## Acknowledgements
+
+This project would not have been possible without the designs, software, and tutorials provided by the open-source community.
 
 Cheers,
 

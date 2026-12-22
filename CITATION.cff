@@ -18,10 +18,17 @@ abstract: >-
   observations.
 keywords:
   - iceberg
+  - sea ice
   - tracking beacon
   - drift
   - open-source
   - low-cost
-license: GPL-3.0+
-version: 4.0.0
-date-released: '2025-09-11'
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.10522231
+    description: Concept DOI for all versions of the Cryologger ITB
+license:
+  - GPL-3.0-only
+  - CC-BY-SA-4.0
+version: 4.1.0
+date-released: '2026-07-02'
