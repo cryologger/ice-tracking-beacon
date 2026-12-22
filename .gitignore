@@ -5,6 +5,7 @@
 # KiCad files #
 ###############
 *-backups/
+.history/
 fp-info-cache
 *.kicad_prl
 _autosave-*
