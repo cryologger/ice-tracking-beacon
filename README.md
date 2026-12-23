@@ -30,7 +30,7 @@ The Cryologger ITB is a [Cryologger](https://github.com/cryologger) design confi
 |:---------------------|:--------|
 | Microcontroller      | Adafruit Feather M0 (SAMD21) |
 | GNSS receiver        | Adafruit Ultimate GPS FeatherWing |
-| Satellite telemetry  | Rock7 RockBLOCK 9603 Iridium Short Burst Data (SBD) transceiver |
+| Satellite telemetry  | Ground Control RockBLOCK 9603 Iridium transceiver |
 | Sensors              | BME280 temperature, humidity, and pressure; LSM6DSOX + LIS3MDL pitch, roll, and relative heading; battery voltage |
 | Sampling             | Hourly, transmitted every three hours (default) |
 | Power system         | 7.2 V 38 Ah lithium thionyl chloride (Li-SoCl2) battery |
